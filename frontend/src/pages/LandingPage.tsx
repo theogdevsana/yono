@@ -91,7 +91,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   useEffect(() => {
     if (isNewPicksHovered || newPicksApps.length === 0) return;
 
-    let intervalId: NodeJS.Timeout;
+    let intervalId: ReturnType<typeof setTimeout>;
 
     // Trigger the very first slide shortly after load (300ms) to show motion instantly
     const initialTimeoutId = setTimeout(() => {
