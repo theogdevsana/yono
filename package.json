@@ -3,10 +3,6 @@
   "version": "1.0.0",
   "description": "Premium App Discovery & Admin Platform",
   "private": true,
-  "workspaces": [
-    "backend",
-    "frontend"
-  ],
   "scripts": {
     "install-all": "npm install && npm install --prefix frontend && npm install --prefix frontend/v2",
     "build:frontend": "npm run build --prefix frontend",

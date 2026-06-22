@@ -1,0 +1,13 @@
+node_modules/
+.git
+*.log
+.DS_Store
+.gitignore
+README.md
+frontend/node_modules/
+frontend/v2/node_modules/
+frontend/v2/data/*.json
+frontend/v2/uploads/
+frontend/dist/
+frontend/v2/dist/
+backend/
