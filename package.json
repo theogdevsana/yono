@@ -9,8 +9,12 @@
     "build:v2": "npm run build --prefix frontend/v2",
     "build": "npm run build:frontend && npm run build:v2",
     "start": "node frontend/v2/dist/index.js",
+    "dev": "concurrently -n v2,frontend -c yellow,cyan \"npm run dev:v2\" \"npm run dev:frontend\"",
     "dev:v2": "npm run dev --prefix frontend/v2",
     "dev:frontend": "npm run dev --prefix frontend",
     "seed": "npm run seed --prefix frontend/v2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
