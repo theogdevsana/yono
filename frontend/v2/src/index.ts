@@ -19,6 +19,15 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
+// Disable caching for all API routes
+app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  next();
+});
+
 // Serve scraped reference folders as static assets
 // This allows the frontend to retrieve actual logo/banner assets parsed during seeding
 app.use('/scrapperv2', express.static(path.join(__dirname, '..', '..', '..', '..', 'scrapperv2')));
