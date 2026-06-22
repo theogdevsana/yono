@@ -45,7 +45,7 @@ export async function generateSitemap() {
     xml += '</urlset>\n';
 
     // Path definitions
-    const publicDir = path.join(__dirname, '..', '..', '..', 'public');
+    const publicDir = path.join(__dirname, '..', '..', 'public');
     if (!fs.existsSync(publicDir)) {
       fs.mkdirSync(publicDir, { recursive: true });
     }

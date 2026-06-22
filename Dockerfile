@@ -22,8 +22,7 @@ COPY frontend/v2/package.json ./frontend/v2/
 
 COPY --from=builder /app/frontend/dist ./frontend/dist
 COPY --from=builder /app/frontend/v2/dist ./frontend/v2/dist
-COPY --from=builder /app/frontend/v2/data ./frontend/v2/data
-COPY --from=builder /app/frontend/v2/uploads ./frontend/v2/uploads
+RUN mkdir -p frontend/v2/data frontend/v2/uploads
 
 RUN npm install --prefix frontend --omit=dev && npm install --prefix frontend/v2 --omit=dev
 
